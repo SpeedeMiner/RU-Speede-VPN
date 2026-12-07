@@ -28,7 +28,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          paths=(happ/ru-speede-vpn.json happ/happ-routing-link.txt README.md)
+          paths=(happ/ru-speede-vpn.json happ/happ-routing-link.txt incy/incy-routing-link.txt README.md)
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard FETCH_HEAD
@@ -49,4 +49,5 @@ jobs:
         run: |
           bash scripts/purge_jsdelivr_cache.sh \
             happ/ru-speede-vpn.json \
-            happ/happ-routing-link.txt
+            happ/happ-routing-link.txt \
+            incy/incy-routing-link.txt

@@ -55,9 +55,13 @@ def test_update_all_four_timestamps_and_exact_base64(project):
     link = (project / happ.LINK).read_text(encoding="utf-8")
     assert link == "happ://routing/add/" + base64.b64encode(compact).decode("ascii") + "\n"
     assert base64.b64decode(link.rstrip().rsplit("add/", 1)[1], validate=True) == compact
+    incy_link = (project / happ.INCY_LINK).read_text(encoding="utf-8")
+    assert incy_link == link.replace("happ://", "incy://", 1)
+    assert base64.b64decode(incy_link.rstrip().rsplit("add/", 1)[1], validate=True) == compact
     assert "профиль".encode() in compact
     readme = (project / happ.README).read_text(encoding="utf-8")
     assert f"[Импортировать в Happ]({link.strip()})" in readme
+    assert f"[Импортировать в Incy]({incy_link.strip()})" in readme
     assert f"Unix `{NOW}`" in readme
     assert readme.startswith("# Test\n\n") and readme.endswith("\n\nKeep this.\n")
     assert happ.update(project, check=True) == str(NOW)
@@ -104,3 +108,11 @@ def test_update_does_not_write_when_markers_are_invalid(project):
     with pytest.raises(ValueError, match="markers"):
         happ.update(project)
     assert not (project / happ.PROFILE).exists()
+
+
+def test_check_rejects_changed_incy_link(project):
+    happ.update(project)
+    path = project / happ.INCY_LINK
+    path.write_text("incy://routing/add/AA\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="out of sync"):
+        happ.update(project, check=True)

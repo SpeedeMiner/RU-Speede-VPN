@@ -34,6 +34,7 @@ jobs:
           bash scripts/purge_jsdelivr_cache.sh \
             happ/ru-speede-vpn.json \
             happ/happ-routing-link.txt \
+            incy/incy-routing-link.txt \
             mihomo/ru-speede-vpn.yaml \
             mihomo/rules-only.yaml \
             sing-box/ru-speede-vpn.json \
