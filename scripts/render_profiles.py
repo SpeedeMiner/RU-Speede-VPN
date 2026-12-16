@@ -265,7 +265,10 @@ def rendered(policy):
     }
     full, rules = mihomo(policy)
     header = "# Сгенерировано scripts/render_profiles.py из шаблона Happ.\n"
+    # 3x-ui owns the proxies and PROXY group; its remote DNS is opt-in.
+    remote_clash = {"dns": full["dns"], "sniffer": full["sniffer"], **rules}
     return {
+        "mihomo/ru-speede-vpn-3xui-routing.yaml": header + yaml.safe_dump(remote_clash, sort_keys=False, allow_unicode=True),
         "mihomo/ru-speede-vpn.yaml": header + yaml.safe_dump(full, sort_keys=False, allow_unicode=True),
         "mihomo/rules-only.yaml": header + yaml.safe_dump(rules, sort_keys=False, allow_unicode=True),
         "sing-box/ru-speede-vpn.json": format_json(sing_box(policy)),

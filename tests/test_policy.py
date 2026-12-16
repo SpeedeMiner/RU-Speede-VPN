@@ -33,6 +33,21 @@ def test_mihomo_config_reuses_the_same_order_and_providers():
             assert provider["url"].endswith(f"/geosite_{name[5:].upper()}.mrs")
 
 
+def test_3xui_remote_clash_preserves_policy_without_local_outbounds():
+    remote = load_mihomo("ru-speede-vpn-3xui-routing.yaml")
+    full = load_mihomo()
+    rules = load_mihomo("rules-only.yaml")
+    assert remote == {"dns": full["dns"], "sniffer": full["sniffer"], **rules}
+    known = {"PROXY", "DIRECT", "REJECT"}
+    for provider in remote["rule-providers"].values():
+        assert provider["proxy"] in known
+    for rule in remote["rules"]:
+        parts = rule.split(",")
+        if parts[0] == "RULE-SET":
+            assert parts[1] in remote["rule-providers"]
+        assert parts[-2 if parts[-1] == "no-resolve" else -1] in known
+
+
 def test_mihomo_lan_network_and_process_settings():
     config = load_mihomo()
     assert config["bind-address"] == "*" and config["find-process-mode"] == "always"
