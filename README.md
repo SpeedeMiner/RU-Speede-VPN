@@ -17,6 +17,43 @@
 
 # RU-Speede-VPN
 
+## 3x-ui
+
+| Поле панели | GitHub Raw | **jsDelivr CDN** |
+| --- | --- | --- |
+| 3x-ui · Remote Clash Routing | [YAML](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/mihomo/ru-speede-vpn-3xui-routing.yaml) | [Загрузить](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/mihomo/ru-speede-vpn-3xui-routing.yaml) |
+| Happ Routing | [TXT](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/happ/happ-routing-link.txt) | [TXT](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/happ/happ-routing-link.txt) |
+| Incy Routing | [TXT](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/incy/incy-routing-link.txt) | [TXT](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/incy/incy-routing-link.txt) |
+
+**В панели 3x-ui** скопируйте адрес ссылки из столбца jsDelivr CDN и вставьте его в соответствующее поле.
+
+- **Remote Clash Routing** — используйте YAML из первой строки.
+- **Happ Routing** и **Incy Routing** — выберите TXT для своего клиента. Оба поля принимают постоянную HTTPS-ссылку на файл с диплинком или JSON. Панель обновляет правила в фоне и хранит последнее рабочее значение, поэтому при запросе подписки не приходится ждать ответа источника.
+
+## Клиенты
+
+| Клиент | GitHub Raw | **jsDelivr CDN** |
+| --- | --- | --- |
+| Happ · ссылка для импорта | [TXT](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/happ/happ-routing-link.txt) | [TXT](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/happ/happ-routing-link.txt) |
+| Incy · ссылка для импорта | [TXT](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/incy/incy-routing-link.txt) | [TXT](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/incy/incy-routing-link.txt) |
+| Happ · профиль | [JSON](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/happ/ru-speede-vpn.json) | [JSON](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/happ/ru-speede-vpn.json) |
+| Mihomo | [YAML](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/mihomo/ru-speede-vpn.yaml) | [Загрузить](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/mihomo/ru-speede-vpn.yaml) |
+| Mihomo · только правила | [YAML](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/mihomo/rules-only.yaml) | [Загрузить](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/mihomo/rules-only.yaml) |
+| sing-box | [JSON](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/sing-box/ru-speede-vpn.json) | [Загрузить](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/sing-box/ru-speede-vpn.json) |
+| Xray / V2Ray | [JSON](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/xray/ru-speede-vpn.json) | [Загрузить](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/xray/ru-speede-vpn.json) |
+
+Для импорта прямо в приложение откройте [быстрый импорт в Happ / Incy](#быстрый-импорт-в-happ--incy). На CDN обновления могут появляться с задержкой.
+
+**Геоданные**
+
+- geosite_RU.dat — [GitHub Release](https://github.com/SpeedeMiner/Geosite-ru-light/releases/latest/download/geosite_RU.dat) · [jsDelivr CDN][geosite-dat]
+- geoip_RU.dat — [GitHub Release](https://github.com/SpeedeMiner/Geoip-ru-server/releases/latest/download/geoip_RU.dat) · [jsDelivr CDN][geoip-dat]
+- geosite_RU.srs — [GitHub Release](https://github.com/SpeedeMiner/Geosite-ru-light/releases/latest/download/geosite_RU.srs) · [jsDelivr CDN][geosite-ru-srs]
+- geosite_BLOCK.srs — [GitHub Release](https://github.com/SpeedeMiner/Geosite-ru-light/releases/latest/download/geosite_BLOCK.srs) · [jsDelivr CDN][geosite-block-srs]
+- geoip_RU.srs — [GitHub Release](https://github.com/SpeedeMiner/Geoip-ru-server/releases/latest/download/geoip_RU.srs) · [jsDelivr CDN][geoip-ru-srs]
+- geoip_PRIVATE.srs — [GitHub Release](https://github.com/SpeedeMiner/Geoip-ru-server/releases/latest/download/geoip_PRIVATE.srs) · [jsDelivr CDN][geoip-private-srs]
+- Mihomo · стандартный GeoIP — [geoip.dat](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat)
+
 Единый каталог готовых профилей маршрутизации для **Happ**, **Incy**, **Mihomo**, **sing-box** и **Xray/V2Ray**. Профили используют общую политику и геоданные из [Geosite-ru-light](https://github.com/SpeedeMiner/Geosite-ru-light/tree/release) и [Geoip-ru-server](https://github.com/SpeedeMiner/Geoip-ru-server/tree/cdn). Репозиторий не содержит VPN-серверов, ключей или подписок.
 
 [Быстрый импорт](#быстрый-импорт-в-happ--incy) · [Другие клиенты](#остальные-клиенты) · [Обновление и проверка](#обновление-и-проверка)
