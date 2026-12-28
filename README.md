@@ -1,6 +1,25 @@
+<p align="center">
+  <a href="https://github.com/SpeedeMiner/Geoip-ru-server">🌐 GeoIP</a> ·
+  <a href="https://github.com/SpeedeMiner/Geosite-ru-light">🌐 GeoSite</a> ·
+  <strong>Готовая маршрутизация</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/SpeedeMiner/RU-Speede-VPN/actions/workflows/validate.yml"><img alt="Validate client profiles" src="https://github.com/SpeedeMiner/RU-Speede-VPN/actions/workflows/validate.yml/badge.svg?branch=main"></a>
+  <a href="https://www.jsdelivr.com/package/gh/SpeedeMiner/RU-Speede-VPN"><img alt="jsDelivr hits" src="https://img.shields.io/jsdelivr/gh/hm/SpeedeMiner/RU-Speede-VPN"></a>
+  <a href="https://github.com/SpeedeMiner/RU-Speede-VPN"><img alt="GitHub stars" src="https://img.shields.io/github/stars/SpeedeMiner/RU-Speede-VPN"></a>
+  <img alt="Happ" src="https://img.shields.io/badge/client-Happ-blue">
+  <img alt="Incy" src="https://img.shields.io/badge/client-Incy-blue">
+  <img alt="Mihomo" src="https://img.shields.io/badge/client-Mihomo-blue">
+  <img alt="sing--box" src="https://img.shields.io/badge/client-sing--box-blue">
+  <img alt="Xray / V2Ray" src="https://img.shields.io/badge/client-Xray%20%2F%20V2Ray-blue">
+</p>
+
 # RU-Speede-VPN
 
-Клиентские профили маршрутизации на общей политике для **Happ**, **Incy**, **Mihomo**, **sing-box** и **Xray/V2Ray**. Геоданные берутся из [Geosite-ru-light](https://github.com/SpeedeMiner/Geosite-ru-light/tree/release) и [Geoip-ru-server](https://github.com/SpeedeMiner/Geoip-ru-server/tree/cdn). Репозиторий не содержит VPN-серверов, ключей или подписок.
+Единый каталог готовых профилей маршрутизации для **Happ**, **Incy**, **Mihomo**, **sing-box** и **Xray/V2Ray**. Профили используют общую политику и геоданные из [Geosite-ru-light](https://github.com/SpeedeMiner/Geosite-ru-light/tree/release) и [Geoip-ru-server](https://github.com/SpeedeMiner/Geoip-ru-server/tree/cdn). Репозиторий не содержит VPN-серверов, ключей или подписок.
+
+[Быстрый импорт](#быстрый-импорт-в-happ--incy) · [Другие клиенты](#остальные-клиенты) · [Обновление и проверка](#обновление-и-проверка)
 
 ## Быстрый импорт в Happ / Incy
 
