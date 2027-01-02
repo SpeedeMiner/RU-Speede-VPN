@@ -15,7 +15,7 @@
   <img alt="Xray / V2Ray" src="https://img.shields.io/badge/client-Xray%20%2F%20V2Ray-blue">
 </p>
 
-# RU-Speede-VPN
+![RU-Speede-VPN — Ultra-Light VPN Routing Profiles](assets/ru-speede-vpn-banner.jpeg)
 
 Российские ресурсы и локальные сети идут напрямую, исключения — через прокси или в блокировку. Остальной трафик идёт через прокси. Сначала добавьте **свой сервер или подписку**.
 
