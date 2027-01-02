@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="str-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A103D"/>
+      <stop offset="100%" stop-color="#0E0922"/>
+    </linearGradient>
+    <linearGradient id="str-top" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#str-bg)" stroke="#4C1D95" stroke-width="1.5"/>
+  <!-- Radiating neon pins -->
+  <line x1="15" y1="15" x2="25" y2="23" stroke="#34D399" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="11" y1="21" x2="21" y2="28" stroke="#22D3EE" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="49" y1="15" x2="39" y2="23" stroke="#FBBF24" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="53" y1="21" x2="43" y2="28" stroke="#FB923C" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="12" y1="45" x2="23" y2="37" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="17" y1="50" x2="27" y2="42" stroke="#60A5FA" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="52" y1="45" x2="41" y2="37" stroke="#F472B6" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="47" y1="50" x2="37" y2="42" stroke="#E879F9" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Isometric neon chip body -->
+  <polygon points="32,17 48,29 32,41 16,29" fill="url(#str-top)"/>
+  <polygon points="16,29 32,41 32,48 16,36" fill="#4F46E5"/>
+  <polygon points="48,29 48,36 32,48 32,41" fill="#DB2777"/>
+  <!-- Inner star/vent lines -->
+  <path d="M32 22 V36 M23 29 H41 M26 24.5 L38 33.5 M38 24.5 L26 33.5" stroke="#1E1B4B" stroke-width="2" stroke-linecap="round"/>
+</svg>

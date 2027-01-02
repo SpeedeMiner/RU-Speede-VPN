@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="thr-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B4B"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="thr-l" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="thr-c" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="55%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <linearGradient id="thr-r" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9333EA"/>
+      <stop offset="60%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#FACC15"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#thr-bg)"/>
+  <!-- Center diamond/petal -->
+  <path d="M32 10 L43 32 L32 45 L21 32 Z" fill="url(#thr-c)" stroke="url(#thr-c)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Left wing -->
+  <path d="M11 26 L29 48 L15 51 Z" fill="url(#thr-l)" stroke="url(#thr-l)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Right wing -->
+  <path d="M53 26 L49 51 L35 48 Z" fill="url(#thr-r)" stroke="url(#thr-r)" stroke-width="2" stroke-linejoin="round"/>
+</svg>

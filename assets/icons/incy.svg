@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="incy-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A2E1A"/>
+      <stop offset="100%" stop-color="#04120A"/>
+    </linearGradient>
+    <linearGradient id="incy-neon" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22C55E"/>
+      <stop offset="50%" stop-color="#84CC16"/>
+      <stop offset="100%" stop-color="#BEF264"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#incy-bg)" stroke="url(#incy-neon)" stroke-width="3"/>
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#22C55E" stroke-width="1.5" opacity="0.35"/>
+  <text x="32" y="38.5" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.4" fill="url(#incy-neon)">INCY</text>
+</svg>
