@@ -1,7 +1,7 @@
 <p align="center">
   <a href="https://github.com/SpeedeMiner/Geoip-ru-server">🌐 GeoIP</a> ·
   <a href="https://github.com/SpeedeMiner/Geosite-ru-light">🌐 GeoSite</a> ·
-  <strong>Готовая маршрутизация</strong>
+  <strong>⚡ Профили маршрутизации RU-Speede-VPN</strong>
 </p>
 
 <p align="center">
