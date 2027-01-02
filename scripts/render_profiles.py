@@ -1,7 +1,8 @@
-"""Generate Mihomo, sing-box and Xray/V2Ray from the Happ policy template."""
+"""Generate core and client routing profiles from the Happ policy template."""
 import argparse
 from ipaddress import ip_network
 import json
+from uuid import NAMESPACE_URL, uuid5
 
 import yaml
 
@@ -250,6 +251,87 @@ def xray(policy):
     }
 
 
+def client_rules(core, android):
+    # The standalone DNS inbound belongs to the full config, not either GUI.
+    result = []
+    for rule in core["routing"]["rules"]:
+        if rule.get("inboundTag") == ["speede-dns"]:
+            continue
+        tag = rule["outboundTag"]
+        key = "domain" if "domain" in rule else "ip"
+        item = {"remarks": f"Speede - {tag.upper()} - {key}",
+                "enabled": True, "outboundTag": tag, key: rule[key]}
+        if android:
+            item.update(id=str(uuid5(NAMESPACE_URL, f"ru-speede-vpn/{tag}/{key}")), locked=False)
+        else:
+            item["ruleType"] = 1  # v2rayN ERuleType.Routing, leave DNS to the client.
+        result.append(item)
+    return result
+
+
+def throne_route(sing):
+    # Raw route editor. Throne injects sniff / DNS rules and resolves profile IDs.
+    route = sing["route"]
+    ids = {"PROXY": -1, "DIRECT": -2}
+    rules = []
+    for rule in route["rules"]:
+        if rule.get("action") in ("sniff", "hijack-dns"):
+            continue
+        if "outbound" in rule:
+            rule = {**rule, "outbound": ids[rule["outbound"]]}
+        rules.append(rule)
+    return {"rules": rules, "final": ids[route["final"]],
+            "rule_set": [{**rs, "download_detour": "proxy"} for rs in route["rule_set"]]}
+
+
+def karing_groups(policy):
+    lines = ["# Karing · RU-Speede-VPN", "",
+             "Создайте группы в указанном порядке. В каждое поле скопируйте свой блок целиком.",
+             "Для PROXY и маршрута по умолчанию выберите свой прокси. Обновите Rule Set.", ""]
+    for stage in STAGES:
+        lines.extend(["## " + stage.upper(), ""])
+        fields = {"Rule Set": [], "Domain": [], "Domain Suffix": [], "IP CIDR": []}
+        for item in policy[stage + "Sites"]:
+            kind, name = item.split(":", 1)
+            if kind == "geosite":
+                fields["Rule Set"].append(f"{GEOSITE}/geosite_{name.upper()}.srs")
+            else:
+                fields[{"domain": "Domain Suffix", "full": "Domain"}[kind]].append(name)
+        for item in policy[stage + "Ip"]:
+            if item.startswith("geoip:"):
+                fields["Rule Set"].append(f"{GEOIP}/geoip_{item.split(':')[1].upper()}.srs")
+            else:
+                fields["IP CIDR"].append(str(ip_network(item)))
+        for field, values in fields.items():
+            if values:
+                lines.extend([field, "", "```text", *values, "```", ""])
+    return "\n".join(lines)
+
+
+def mihomo_override(fragment):
+    return """// RU-Speede-VPN. Set group to the name of your proxy group.
+function main(config) {
+  const group = "PROXY";
+  if (!(config["proxy-groups"] || []).some(g => g.name === group)) {
+    throw new Error("RU-Speede-VPN: missing proxy group " + group);
+  }
+  const policy = """ + format_json(fragment).rstrip() + """;
+  const providers = config["rule-providers"] || {};
+  for (const [tag, provider] of Object.entries(policy["rule-providers"])) {
+    providers["speede-" + tag] = {
+      ...provider, proxy: group, path: "./rule-sets/speede-" + tag + ".mrs"
+    };
+  }
+  config["rule-providers"] = providers;
+  config.rules = policy.rules.map(rule => rule
+    .replace(/^RULE-SET,/, "RULE-SET,speede-")
+    .replace(/,PROXY(?=,|$)/, () => "," + group));
+  config.mode = "rule";
+  return config;
+}
+"""
+
+
 def rendered(policy):
     # Happ stores bare hostnames. Restore explicit matching modes only for the other clients.
     policy = {
@@ -264,6 +346,8 @@ def rendered(policy):
         },
     }
     full, rules = mihomo(policy)
+    core = xray(policy)
+    sing = sing_box(policy)
     header = "# Сгенерировано scripts/render_profiles.py из шаблона Happ.\n"
     # 3x-ui owns the proxies and PROXY group; its remote DNS is opt-in.
     remote_clash = {"dns": full["dns"], "sniffer": full["sniffer"], **rules}
@@ -271,8 +355,13 @@ def rendered(policy):
         "mihomo/ru-speede-vpn-3xui-routing.yaml": header + yaml.safe_dump(remote_clash, sort_keys=False, allow_unicode=True),
         "mihomo/ru-speede-vpn.yaml": header + yaml.safe_dump(full, sort_keys=False, allow_unicode=True),
         "mihomo/rules-only.yaml": header + yaml.safe_dump(rules, sort_keys=False, allow_unicode=True),
-        "sing-box/ru-speede-vpn.json": format_json(sing_box(policy)),
-        "xray/ru-speede-vpn.json": format_json(xray(policy)),
+        "sing-box/ru-speede-vpn.json": format_json(sing),
+        "xray/ru-speede-vpn.json": format_json(core),
+        "v2rayng/rules.json": format_json(client_rules(core, android=True)),
+        "v2rayn/rules.json": format_json(client_rules(core, android=False)),
+        "karing/groups.md": karing_groups(policy),
+        "throne/route.json": format_json(throne_route(sing)),
+        "mihomo/override.js": mihomo_override(rules),
     }
 
 
@@ -287,6 +376,7 @@ def main():
             if path.read_bytes() != content.encode("utf-8"):
                 parser.exit(1, f"{name} is out of sync. Run scripts/render_profiles.py.\n")
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8", newline="\n")
 
 
