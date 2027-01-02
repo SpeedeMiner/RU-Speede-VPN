@@ -17,6 +17,66 @@
 
 # RU-Speede-VPN
 
+Российские ресурсы и локальные сети идут напрямую, исключения — через прокси или в блокировку. Остальной трафик идёт через прокси. Сначала добавьте **свой сервер или подписку**.
+
+[Клиенты](#клиенты) · [3x-ui](#3x-ui) · [Happ и Incy](#быстрый-импорт-в-happ--incy) · [Геоданные](#геоданные) · [Приоритеты](#как-выбирается-маршрут) · [Проверка](#обновление-и-проверка)
+
+## Клиенты
+
+| Приложение | Файл | Как применить |
+| --- | --- | --- |
+| **v2rayNG** · Android | [Raw](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/v2rayng/rules.json) · [CDN](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/v2rayng/rules.json) | [Скопировать JSON в буфер](#v2rayng) |
+| **v2rayN** · Windows, Linux, macOS | [Raw](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/v2rayn/rules.json) · [CDN](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/v2rayn/rules.json) | [Загрузить правила в профиль](#v2rayn) |
+| Happ | [TXT][happ-link] · [JSON][happ-json] | [Импорт ссылки](#быстрый-импорт-в-happ--incy) |
+| Incy | [TXT][incy-link] | [Импорт ссылки](#быстрый-импорт-в-happ--incy) |
+| Throne · Desktop | [Raw](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/throne/route.json) · [CDN](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/throne/route.json) | [Редактор Raw Route](#throne) |
+| Clash Verge Rev, Clash Party, Sparkle | [Raw](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/mihomo/override.js) · [CDN](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/mihomo/override.js) | [Скрипт для подписки](#mihomo) |
+| FlClash, Clash Meta for Android | [YAML][mihomo-rules] | [Вставить в копию профиля](#mihomo) |
+| sing-box для Android, iOS и macOS | [JSON][sing-box-json] | [Настроить GER и импортировать локально](#sing-box) |
+| Karing | [Группы и исключения](karing/groups.md) | [Скопировать по полям](#karing) |
+| Streisand | [Правила Xray](xray/ru-speede-vpn.json) | [Перенести вручную](#streisand) |
+
+Для запуска ядра отдельно откройте [шаблоны Mihomo, sing-box, Xray и V2Ray](#шаблоны-ядер). На CDN файлы могут обновляться с задержкой.
+
+### v2rayNG
+
+1. Экспортируйте текущие правила. В **Файлах ресурсов** добавьте [geosite_RU.dat][geosite-dat] и [geoip_RU.dat][geoip-dat] по URL и обновите их. Сохраните регистр имён.
+2. Откройте [JSON для Android](v2rayng/rules.json) и скопируйте весь текст от `[` до `]`. В **Настройках маршрутизации** выберите **Импорт правил из буфера обмена**. В версии 2.3.15 нужен именно текст JSON. Закреплённые правила остаются выше импортированных, остальные заменяются.
+3. Выберите `IPIfNonMatch`, подключитесь к своему узлу Xray. Проверьте шесть включённых правил Speede. Если маршрут неожиданный, сначала проверьте закреплённые правила.
+
+### v2rayN
+
+1. Для Xray сохраните [geosite_RU.dat][geosite-dat] и [geoip_RU.dat][geoip-dat] в каталоге ресурсов `bin` v2rayN рядом со стандартными DAT. Обновляйте эти два файла отдельно.
+2. Откройте **Настройки маршрутизации**, создайте профиль RU-Speede-VPN. В редакторе правил импортируйте [JSON для компьютера](v2rayn/rules.json) из файла либо задайте URL Raw из таблицы и загрузите правила. Выберите `IPIfNonMatch`.
+3. Сохраните и активируйте профиль. Используйте Xray и выход `proxy` по умолчанию. При переключении на sing-box проверьте фактическое ядро — правила `ext:` требуют Xray.
+
+**Проверка для обоих клиентов.** Должны появиться три пары «домены + IP» в порядке BLOCK → PROXY → DIRECT. В журнале подключения проверьте `github.com` через прокси и локальный IP напрямую. При ошибке `ext:` проверьте оба имени DAT и перезапустите ядро. Эти файлы меняют маршрутизацию, настройки DNS остаются у клиента.
+
+Форматы сверены 02.01.2027 по исходникам [v2rayNG 2.3.15](https://github.com/2dust/v2rayNG/blob/2.3.15/V2rayNG/app/src/main/java/com/v2ray/ang/handler/SettingsManager.kt#L90-L124) и [v2rayN 7.25.6](https://github.com/2dust/v2rayN/blob/7.25.6/v2rayN/ServiceLib/ViewModels/RoutingRuleSettingViewModel.cs#L250-L350). Оба читают массив. В Android заданы идентификаторы и `locked: false`, в настольном клиенте — [`ruleType: 1`](https://github.com/2dust/v2rayN/blob/7.25.6/v2rayN/ServiceLib/Enums/ERuleType.cs) для маршрутизации. Служебное правило `speede-dns` нужно только полному конфигу ядра.
+
+### Throne
+
+В [Throne 1.5.1](https://github.com/throneproj/Throne/blob/1.5.1/src/configs/generate_route.cpp#L294-L328) создайте профиль маршрутизации в режиме Raw, вставьте [объект route](throne/route.json) целиком и активируйте профиль. Оставьте автоматическую обработку DNS и sniffing включённой. В редакторе `-1` означает выбранный прокси, `-2` — прямое подключение. Для загрузки SRS нужен рабочий прокси.
+
+### Mihomo
+
+- **[Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev), [Clash Party](https://github.com/mihomo-party-org/clash-party), [Sparkle](https://github.com/xishang0128/sparkle)**. Добавьте [скрипт](mihomo/override.js) как JavaScript-расширение нужной подписки. В строке `const group = "PROXY"` укажите точное имя группы прокси. Скрипт заменяет правила, включает режим Rule и сохраняет узлы. Без указанной группы он остановится с ошибкой.
+- **[FlClash](https://github.com/chen08209/FlClash), [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid)**. В локальной копии YAML замените `rules` и добавьте `rule-providers` из [фрагмента](mihomo/rules-only.yaml). Нужны группа `PROXY`, режим Rule и стандартный GeoIP с PRIVATE. Импортируйте полученный полный файл. Обновление подписки может затереть ручные изменения.
+
+### sing-box
+
+Для [Android (SFA)](https://github.com/SagerNet/sing-box-for-android) и [Apple (SFI, SFM)](https://github.com/SagerNet/sing-box-for-apple) скачайте [шаблон](sing-box/ru-speede-vpn.json). Заполните `GER` по [инструкции](#шаблоны-ядер), импортируйте локальный профиль. Проверьте поддержку версии схемы и TUN на устройстве. Проверка ядра в CI не подтверждает работу всех мобильных сборок.
+
+### Karing
+
+В **Маршрутизация → Правила → Пользовательские группы** создайте BLOCK, PROXY и DIRECT. Перенесите [готовые блоки](karing/groups.md) в одноимённые поля, по одному значению на строку. Назначьте действия и выберите прокси по умолчанию. Поле [Rule Set](https://github.com/KaringX/karing/blob/04d4024/lib/screens/diversion_group_custom_edit_screen.dart#L1354-L1385) принимает ссылки на SRS. Проверьте порядок относительно встроенных правил.
+
+### Streisand
+
+В [Streisand](https://streisand.pages.dev/) добавьте обе базы DAT в Assets. Используйте шесть правил после `speede-dns` из [Xray JSON][xray-json] как образец для ручной настройки. Поддержка внешних категорий зависит от сборки.
+
+Для [Hiddify](https://github.com/hiddify/hiddify-app/blob/2778966/lib/features/settings/data/config_option_repository.dart) автоматический перенос всей политики не подтверждён. Импорт узлов сам по себе не гарантирует сохранение правил.
+
 ## 3x-ui
 
 | Поле панели | GitHub Raw | **jsDelivr CDN** |
@@ -30,34 +90,6 @@
 - **Remote Clash Routing** — используйте YAML из первой строки.
 - **Happ Routing** и **Incy Routing** — выберите TXT для своего клиента. Оба поля принимают постоянную HTTPS-ссылку на файл с диплинком или JSON. Панель обновляет правила в фоне и хранит последнее рабочее значение, поэтому при запросе подписки не приходится ждать ответа источника.
 
-## Клиенты
-
-| Клиент | GitHub Raw | **jsDelivr CDN** |
-| --- | --- | --- |
-| Happ · ссылка для импорта | [TXT](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/happ/happ-routing-link.txt) | [TXT](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/happ/happ-routing-link.txt) |
-| Incy · ссылка для импорта | [TXT](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/incy/incy-routing-link.txt) | [TXT](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/incy/incy-routing-link.txt) |
-| Happ · профиль | [JSON](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/happ/ru-speede-vpn.json) | [JSON](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/happ/ru-speede-vpn.json) |
-| Mihomo | [YAML](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/mihomo/ru-speede-vpn.yaml) | [Загрузить](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/mihomo/ru-speede-vpn.yaml) |
-| Mihomo · только правила | [YAML](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/mihomo/rules-only.yaml) | [Загрузить](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/mihomo/rules-only.yaml) |
-| sing-box | [JSON](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/sing-box/ru-speede-vpn.json) | [Загрузить](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/sing-box/ru-speede-vpn.json) |
-| Xray / V2Ray | [JSON](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/xray/ru-speede-vpn.json) | [Загрузить](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/xray/ru-speede-vpn.json) |
-
-Для импорта прямо в приложение откройте [быстрый импорт в Happ / Incy](#быстрый-импорт-в-happ--incy). На CDN обновления могут появляться с задержкой.
-
-**Геоданные**
-
-- geosite_RU.dat — [GitHub Release](https://github.com/SpeedeMiner/Geosite-ru-light/releases/latest/download/geosite_RU.dat) · [jsDelivr CDN][geosite-dat]
-- geoip_RU.dat — [GitHub Release](https://github.com/SpeedeMiner/Geoip-ru-server/releases/latest/download/geoip_RU.dat) · [jsDelivr CDN][geoip-dat]
-- geosite_RU.srs — [GitHub Release](https://github.com/SpeedeMiner/Geosite-ru-light/releases/latest/download/geosite_RU.srs) · [jsDelivr CDN][geosite-ru-srs]
-- geosite_BLOCK.srs — [GitHub Release](https://github.com/SpeedeMiner/Geosite-ru-light/releases/latest/download/geosite_BLOCK.srs) · [jsDelivr CDN][geosite-block-srs]
-- geoip_RU.srs — [GitHub Release](https://github.com/SpeedeMiner/Geoip-ru-server/releases/latest/download/geoip_RU.srs) · [jsDelivr CDN][geoip-ru-srs]
-- geoip_PRIVATE.srs — [GitHub Release](https://github.com/SpeedeMiner/Geoip-ru-server/releases/latest/download/geoip_PRIVATE.srs) · [jsDelivr CDN][geoip-private-srs]
-- Mihomo · стандартный GeoIP — [geoip.dat](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat)
-
-Единый каталог готовых профилей маршрутизации для **Happ**, **Incy**, **Mihomo**, **sing-box** и **Xray/V2Ray**. Профили используют общую политику и геоданные из [Geosite-ru-light](https://github.com/SpeedeMiner/Geosite-ru-light/tree/release) и [Geoip-ru-server](https://github.com/SpeedeMiner/Geoip-ru-server/tree/cdn). Репозиторий не содержит VPN-серверов, ключей или подписок.
-
-[Быстрый импорт](#быстрый-импорт-в-happ--incy) · [Другие клиенты](#остальные-клиенты) · [Обновление и проверка](#обновление-и-проверка)
-
 ## Быстрый импорт в Happ / Incy
 
 <!-- BEGIN_HAPP_LINK -->
@@ -70,7 +102,17 @@
 
 Профиль JSON — [GitHub Raw](https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/happ/ru-speede-vpn.json) · [jsDelivr](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/happ/ru-speede-vpn.json). Для самой свежей версии используйте GitHub Raw: jsDelivr может отдавать кэш. После импорта выберите своё уже добавленное подключение в Happ.
 
-## Остальные клиенты
+## Геоданные
+
+- geosite_RU.dat — [GitHub Release](https://github.com/SpeedeMiner/Geosite-ru-light/releases/latest/download/geosite_RU.dat) · [jsDelivr CDN][geosite-dat]
+- geoip_RU.dat — [GitHub Release](https://github.com/SpeedeMiner/Geoip-ru-server/releases/latest/download/geoip_RU.dat) · [jsDelivr CDN][geoip-dat]
+- geosite_RU.srs — [GitHub Release](https://github.com/SpeedeMiner/Geosite-ru-light/releases/latest/download/geosite_RU.srs) · [jsDelivr CDN][geosite-ru-srs]
+- geosite_BLOCK.srs — [GitHub Release](https://github.com/SpeedeMiner/Geosite-ru-light/releases/latest/download/geosite_BLOCK.srs) · [jsDelivr CDN][geosite-block-srs]
+- geoip_RU.srs — [GitHub Release](https://github.com/SpeedeMiner/Geoip-ru-server/releases/latest/download/geoip_RU.srs) · [jsDelivr CDN][geoip-ru-srs]
+- geoip_PRIVATE.srs — [GitHub Release](https://github.com/SpeedeMiner/Geoip-ru-server/releases/latest/download/geoip_PRIVATE.srs) · [jsDelivr CDN][geoip-private-srs]
+- Mihomo · стандартный GeoIP — [geoip.dat](https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.dat)
+
+## Шаблоны ядер
 
 | Клиент | Профиль | Что настроить |
 | --- | --- | --- |
@@ -98,59 +140,6 @@ cp geosite_RU.dat v2ray-assets/
 python3 scripts/prepare_v2ray_geoip.py geoip_RU.dat v2ray-assets/geoip_RU.dat
 V2RAY_LOCATION_ASSET="$PWD/v2ray-assets" v2ray run -c xray/ru-speede-vpn.json
 ```
-
-## Подключение в популярных клиентах (iOS / Android / Desktop)
-
-| Клиент | Платформы | Ядро | Какой профиль / базы использовать |
-| --- | --- | --- | --- |
-| Happ / Incy | iOS, Android, macOS, Windows | Xray | [Диплинк Happ][happ-link] · [Диплинк Incy][incy-link] · [JSON маршрутизации][happ-json]. |
-| Karing | iOS, Android, macOS, Windows | sing-box | [JSON sing-box][sing-box-json] для импорта узла или удалённые `.srs` для правил. |
-| Streisand | iOS, macOS (Apple Silicon) | Xray | [GeoSite DAT][geosite-dat], [GeoIP DAT][geoip-dat] и правила из [Xray JSON][xray-json]. `.srs` предназначены для режима sing-box, если он есть в вашей сборке. |
-| v2rayNG / v2rayN | v2rayNG — Android. v2rayN — Windows, Linux, macOS | Xray для этого профиля | [GeoSite DAT][geosite-dat], [GeoIP DAT][geoip-dat] и `routing.rules` из [Xray JSON][xray-json]. |
-| FlClash / Clash Verge Rev | Android (FlClash), Windows, macOS, Linux | Mihomo | [Полный YAML][mihomo-yaml] или [rules-only.yaml][mihomo-rules] для существующего профиля. |
-
-**Геобазы** — домены публикует [Geosite-ru-light (`release`)][geosite-release], IP-сети — [Geoip-ru-server (`cdn`)][geoip-cdn]. Профили задают маршрутизацию и не содержат вашего подключения к VPN.
-
-<details>
-<summary>Happ / Incy</summary>
-
-1. Добавьте своё VPN-подключение. В Happ скопируйте ссылку из [happ-routing-link.txt][happ-link] и импортируйте её в профили маршрутизации. Исходные настройки доступны в [JSON][happ-json].
-2. Для Incy скопируйте готовую ссылку из [incy-routing-link.txt][incy-link] или [jsDelivr](https://cdn.jsdelivr.net/gh/SpeedeMiner/RU-Speede-VPN@main/incy/incy-routing-link.txt). Импортируйте её в Incy и выберите профиль маршрутизации. Обе ссылки генерируются из одного JSON. [Формат ссылок Incy](https://github.com/INCY-DEV/incy-docs/blob/main/ru/dev-docs/routing.md).
-
-</details>
-
-<details>
-<summary>Karing (iOS / Android / Desktop)</summary>
-
-1. Скачайте [sing-box/ru-speede-vpn.json][sing-box-json], заполните параметры своего VLESS Reality в `GER` и добавьте локальный файл через **Добавить профиль → Импорт файла профиля**. Выберите импортированный узел. Импорт формата sing-box не гарантирует перенос DNS, TUN и правил ядра в Karing, поэтому проверьте маршрутизацию отдельно. [Документация импорта Karing](https://karing.app/en/app-manual/add-profiles).
-2. Для собственных правил откройте **Настройки → Маршрутизация (Diversion) → Правила → Изменить → Пользовательские группы**. Создайте группы и добавьте в них элементы **Rule Set** с прямыми URL. Назначьте `BLOCK` для [geosite_BLOCK.srs][geosite-block-srs] и `DIRECT` для [geosite_RU.srs][geosite-ru-srs], [geoip_RU.srs][geoip-ru-srs] и [geoip_PRIVATE.srs][geoip-private-srs]. Сохраните и переподключитесь. [Редактор правил Karing](https://karing.app/en/tutorial/custom-diversion).
-3. Это базовый набор. Для полного набора категорий и явных исключений используйте `route.rule_set` и `route.rules` из [JSON sing-box][sing-box-json] как эталон при настройке групп.
-
-</details>
-
-<details>
-<summary>Streisand (iOS / macOS)</summary>
-
-1. **Xray.** Откройте **Настройки → Маршрутизация → Настройки → Геофайлы (Assets)**. Добавьте URL для [geosite_RU.dat][geosite-dat] и [geoip_RU.dat][geoip-dat], затем обновите ресурсы. Перенесите правила из массива `routing.rules` файла [Xray JSON][xray-json], сопоставив `block`, `proxy` и `direct` с действиями клиента. Если клиент не использует входящий тег `speede-dns`, правило для этого тега переносить не нужно. Включите маршрутизацию. [Пример добавления геофайлов](https://bolotov.dev/blog/2026/02/04/vpn-route).
-2. **sing-box.** Отдельный режим sing-box и импорт `.srs` не подтверждены для [официальной сборки Streisand](https://streisand.pages.dev/). Если ваша сборка явно предлагает этот режим, возьмите URL и теги из `route.rule_set` [JSON sing-box][sing-box-json] и добавьте удалённые `.srs` из [Geosite-ru-light][geosite-release] и [Geoip-ru-server][geoip-cdn]. Для обычной сборки используйте вариант Xray с DAT.
-
-</details>
-
-<details>
-<summary>v2rayNG (Android) / v2rayN (Windows / Linux / macOS)</summary>
-
-1. Выберите ядро Xray. В разделе **Файлы ресурсов (Asset files / Custom Geo files)** добавьте URL [geosite_RU.dat][geosite-dat] и [geoip_RU.dat][geoip-dat] как отдельные ресурсы и обновите их. Если версия клиента принимает только локальные файлы, скачайте и добавьте DAT вручную. Сохраните исходные имена файлов — на них ссылаются правила `ext:`. [Геоданные в v2rayNG](https://github.com/2dust/v2rayNG#geoip-and-geosite).
-2. В **Настройках маршрутизации** импортируйте массив `routing.rules` из [Xray JSON][xray-json] или перенесите правила вручную в том же порядке. Не импортируйте весь профиль в редактор правил. Если редактор не создаёт тег `speede-dns`, пропустите правило для него. Установите стратегию доменов `IPIfNonMatch`, сохраните и активируйте набор. [Формат массива правил v2rayN](https://github.com/2dust/v2rayN/wiki/Description-of-custom-routing-rules).
-
-</details>
-
-<details>
-<summary>FlClash / Clash Verge Rev (Android / Desktop)</summary>
-
-1. В **Профилях** добавьте [полный Mihomo YAML][mihomo-yaml] по URL либо скачайте файл и импортируйте его как локальный профиль. Заполните данные VLESS Reality в `GER` перед активацией. Для личных параметров удобнее локальная копия, чтобы обновление URL их не затёрло. [FlClash](https://github.com/chen08209/FlClash#usage) · [Clash Verge Rev](https://clashvergerev.com/en/guide).
-2. Для существующей подписки перенесите `rule-providers` и `rules` из [rules-only.yaml][mihomo-rules] в расширение **Merge** в Clash Verge Rev или в редактор профиля FlClash. Если используете **Script / Override** в FlClash, перенесите поля в скрипт как данные конфигурации. Сам YAML не является JavaScript. Проверьте, что есть группа `PROXY`, а `MATCH,PROXY` из фрагмента остаётся единственным завершающим правилом `MATCH`.
-
-</details>
 
 [happ-link]: https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/happ/happ-routing-link.txt
 [incy-link]: https://raw.githubusercontent.com/SpeedeMiner/RU-Speede-VPN/main/incy/incy-routing-link.txt
